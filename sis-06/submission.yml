@@ -1,0 +1,55 @@
+schema: 1
+assignment: "sis-06"
+
+student:
+  name: "Akbergen Yernur"
+  student_id: "24B032187"
+  group: "Monday 16:00-19:00"
+  github: "yrn2r"
+
+assistant:
+  tool: "ChatGPT"
+  model: "GPT-6"
+
+app:
+  name: "Appointment Time Validator"
+  language: "javascript"
+  lowcode_platform: "Microsoft Excel 2013"
+  starting_version: "new"
+
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 6
+  findings_confirmed: 4
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: "code-based"
+  release: "ready-with-conditions"
+
+checker:
+  pass: 10
+  fail: 12
+  error: 0
+  commit: "1742618"
+  known_fails: [C1, L5, L6, L8, L10, L11, L12, L13, L14, L15, L16, L17]
+
+review_findings:
+  - "finding 1: validator.js accepted hexadecimal duration 0x10 before correction; confirmed."
+  - "finding 2: index.html had incorrect script placement and loading order; confirmed."
+  - "finding 3: validator.test.js lacked fractional-duration regression coverage; added."
+  - "finding 4: validator.test.js lacked above-maximum-duration regression coverage; added."
+  - "finding 5: app.js assumes required DOM elements exist; plausible, not reproduced."
+  - "finding 6: textContent is an XSS protection, not a vulnerability; unsupported."
+
+honesty:
+  tests_written_first: no
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes

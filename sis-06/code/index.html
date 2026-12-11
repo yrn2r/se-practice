@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Time Validator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Appointment Time Validator</h1>
+    <p class="subtitle">Working hours: 09:00–17:00</p>
+    <form id="appointment-form">
+      <label for="start">Start time</label>
+      <input id="start" type="time" required>
+      <label for="duration">Duration (minutes)</label>
+      <input id="duration" type="number" min="15" max="120" step="1" required>
+      <button type="submit">Check availability</button>
+    </form>
+    <p id="result" role="status" aria-live="polite"></p>
+  </main>
+  <script src="validator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
