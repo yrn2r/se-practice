@@ -31,3 +31,8 @@ console.log(`\n${passed}/8 test cases passed.`);
 
 assert.equal(validateAppointment("10:00", "0x10").status, "INVALID");
 console.log("PASS strict decimal duration validation");
+assert.equal(validateAppointment("10:00", "15.5").status, "INVALID");
+console.log("PASS fractional duration rejected");
+
+assert.equal(validateAppointment("10:00", "121").status, "INVALID");
+console.log("PASS duration above maximum rejected");

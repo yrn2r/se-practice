@@ -1,5 +1,18 @@
-﻿# Code-based implementation
+# Code-based implementation
 
-Open `index.html` in a modern web browser. No dependencies or build step are required.
+## Requirements
+- Node.js 22 or a modern web browser.
+- No external dependencies.
 
-The validation logic is in `validator.js`; the user interface is in `index.html` and `app.js`.
+## Build
+No build step is required.
+
+## Run the application
+Open index.html in a modern web browser.
+
+## Run the tests
+From the sis-06 directory, execute:
+
+```powershell
+node code/validator.test.js
+```
