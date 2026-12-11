@@ -1,0 +1,29 @@
+flowchart TD
+  ROOT["/ — Portfolio home<br/>(EN · RU · KZ)"]
+  ROOT --> TOP["#top — Hero"]
+  ROOT --> WORK["#work — Selected work"]
+  ROOT --> SERV["#services — Services"]
+  ROOT --> ABOUT["#about — About"]
+  ROOT --> CONTACT["#contact — Contact<br/>(email · Telegram · GitHub)"]
+
+  WORK -->|"AURA (built)"| AURA["/projects/aura — AURA home"]
+  WORK -.->|"concept, no page"| NOIR["NOIR COFFEE"]
+  WORK -.->|"concept, no page"| VERTEX["VERTEX"]
+
+  AURA --> COL["#collection — Collection + filter"]
+  AURA --> SF["#scent-finder — Scent Finder"]
+  AURA --> STORY["#story — Story"]
+  AURA --> REV["Reviews · Newsletter"]
+
+  COL --> PROD["/projects/aura/fragrance/:slug<br/>verde · noir · eclat · sable · luna · ember · mist"]
+  SF --> PROD
+  PROD --> CART["/projects/aura/cart"]
+  CART --> CHK["/projects/aura/checkout"]
+  CHK --> CONF["Order confirmation<br/>(same URL, state change)"]
+  CHK -.->|"empty cart → redirect"| CART
+
+  AURA -.-> AUTH["Account dialog<br/>(sign-up / login, Supabase)"]
+  PROD -.-> AUTH
+  PROD -.->|"unknown slug"| NF1["Not-found message"]
+  AURA -.->|"/projects/aura/*"| NF2["AURA 404"]
+  AURA -->|"← Portfolio"| ROOT
