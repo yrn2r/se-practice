@@ -1,0 +1,110 @@
+%% UML component diagram of the existing implementation (portfolio @ 3b62a29).
+%% Notation: Mermaid classDiagram, using <<stereotypes>> for UML components/providers.
+%% Arrows: ..> = "uses / depends on" (from imports); --> = "renders".
+%% Source: src/main.tsx, src/App.tsx, src/pages, src/components, src/i18n,
+%%         src/projects/aura/{AuraApp.tsx, context, lib, pages, components}
+classDiagram
+  direction LR
+
+  class main_tsx {
+    <<entry>>
+    createRoot()
+  }
+  class BrowserRouter {
+    <<react-router>>
+  }
+  class LanguageProvider {
+    <<context provider>>
+    lang : en | ru | kz
+    setLang(lang)
+    t : Translations
+  }
+  class translations_ts {
+    <<data>>
+    en
+    ru
+    kz
+  }
+  class App {
+    <<router>>
+    "/" → PortfolioHome
+    "/projects/aura/(any)" → AuraApp
+  }
+  class PortfolioHome {
+    <<page>>
+  }
+  class PortfolioSections {
+    <<components>>
+    Nav · Hero · Work · About
+    Services · Contact · Footer
+  }
+  class AuraApp {
+    <<nested router>>
+    index · fragrance/:slug
+    cart · checkout · (catch-all 404)
+  }
+  class AuthProvider {
+    <<context provider>>
+    user · session
+    signIn() · signUp() · signOut()
+  }
+  class CartProvider {
+    <<context provider>>
+    lines · subtotal · count
+    addLine() · setQuantity()
+    removeLine() · clear()
+  }
+  class AuraPages {
+    <<pages>>
+    AuraHome · FragrancePage
+    CartPage · CheckoutPage · AuraNotFound
+  }
+  class AuraComponents {
+    <<components>>
+    AuraNavbar · AuthModal · Collection
+    ScentFinder · FragranceReviews · ...
+  }
+  class fragrances_ts {
+    <<data>>
+    fragrances[7]
+    PRICE_TABLE
+    getFragranceBySlug()
+  }
+  class supabase_ts {
+    <<adapter>>
+    supabase : Client | null
+  }
+  class localStorage {
+    <<browser API>>
+    yernur-portfolio-lang
+    aura-cart
+  }
+  class SupabaseCloud {
+    <<external system>>
+    Auth
+    public.reviews (RLS)
+  }
+
+  main_tsx --> BrowserRouter
+  BrowserRouter --> LanguageProvider
+  LanguageProvider --> App
+  LanguageProvider ..> translations_ts
+  LanguageProvider ..> localStorage
+  App --> PortfolioHome
+  App --> AuraApp
+  PortfolioHome --> PortfolioSections
+  PortfolioSections ..> LanguageProvider : useLanguage()
+  AuraApp --> AuthProvider
+  AuthProvider --> CartProvider
+  CartProvider --> AuraPages
+  AuraPages --> AuraComponents
+  AuraPages ..> CartProvider : useCart()
+  AuraComponents ..> CartProvider : useCart()
+  AuraComponents ..> AuthProvider : useAuth()
+  AuraPages ..> fragrances_ts
+  AuraComponents ..> fragrances_ts
+  CartProvider ..> fragrances_ts : PRICE_TABLE
+  CartProvider ..> localStorage
+  AuthProvider ..> supabase_ts
+  AuraComponents ..> supabase_ts : reviews query/insert
+  supabase_ts ..> SupabaseCloud : HTTPS

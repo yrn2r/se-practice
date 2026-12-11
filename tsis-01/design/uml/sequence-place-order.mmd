@@ -1,0 +1,49 @@
+%% UML sequence diagram: placing an order in the AURA store demo (existing behaviour).
+%% Source: FragrancePage.tsx (handleAddToCart), CartContext.tsx (addLine, effect → localStorage),
+%%         CartPage.tsx, CheckoutPage.tsx (handleSubmit → clear(), setConfirmed(true)).
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant FP as FragrancePage
+  participant CC as CartContext
+  participant LS as localStorage
+  participant CP as CartPage
+  participant CO as CheckoutPage
+
+  V->>FP: open /projects/aura/fragrance/:slug
+  FP->>FP: getFragranceBySlug(slug)
+  V->>FP: choose size (30/50/100 ml), quantity
+  V->>FP: click "Add to Cart"
+  FP->>CC: addLine({fragranceId, name, slug, size}, quantity)
+  alt same fragranceId + size already in cart
+    CC->>CC: increase quantity of existing line
+  else new line
+    CC->>CC: append line
+  end
+  CC-->>LS: setItem("aura-cart", JSON(lines)) [useEffect]
+  FP-->>V: button shows "Added" for 2 s
+
+  V->>CP: open /projects/aura/cart
+  CP->>CC: read lines, subtotal
+  CP-->>V: lines, € subtotal (PRICE_TABLE[size] × qty)
+  opt change quantity / remove
+    V->>CP: − / + / remove
+    CP->>CC: setQuantity() / removeLine()
+    CC-->>LS: setItem("aura-cart", …)
+  end
+
+  V->>CP: click "Proceed to Checkout"
+  CP->>CO: navigate /projects/aura/checkout
+  CO->>CC: read lines
+  alt cart is empty and not confirmed
+    CO-->>V: <Navigate to="/projects/aura/cart">
+  else cart has lines
+    CO-->>V: form (name, email, address, city, postal code, country) + order summary
+    V->>CO: fill required fields, click "Place order"
+    CO->>CO: handleSubmit(e): e.preventDefault()
+    Note over CO: form values are not stored or sent anywhere
+    CO->>CC: clear()
+    CC-->>LS: setItem("aura-cart", "[]")
+    CO->>CO: setConfirmed(true)
+    CO-->>V: "Thank you." + order number AURA-######
+  end

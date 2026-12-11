@@ -1,0 +1,25 @@
+# TSIS #01: Apache configuration for InfinityFree hosting (FR-13, NFR-05).
+# Vite copies public/ into dist/, so this file ends up in dist/.htaccess.
+# Vercel ignores .htaccess, so the Vercel deployment is unaffected.
+
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS. InfinityFree terminates SSL in front of Apache, so the
+  # X-Forwarded-Proto header is checked as well as %{HTTPS} (avoids redirect loops).
+  # Leave these lines COMMENTED OUT until the free SSL certificate shows as
+  # active in the InfinityFree control panel; then uncomment them and re-upload.
+  # RewriteCond %{HTTPS} off
+  # RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Single-page-app fallback: serve index.html for client-side routes
+  # such as /projects/aura/cart, while real files and folders are served as-is.
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
